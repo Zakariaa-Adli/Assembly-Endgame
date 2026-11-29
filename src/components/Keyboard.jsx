@@ -1,15 +1,25 @@
+import { clsx } from 'clsx'
+
 const alphabet = "abcdefghijklmnopqrstuvwxyz"
 
-export default function Keyboard({ guessedLetters, onLetterClick }) {
-    const keyboardElements = alphabet.split("").map(letter => (
-        <button
-            key={letter}
-            onClick={() => onLetterClick(letter)}
-            disabled={guessedLetters.includes(letter)}
-        >
-            {letter.toUpperCase()}
-        </button>
-    ))
+export default function Keyboard({ guessedLetters, onLetterClick, currentWord }) {
+    const keyboardElements = alphabet.split("").map(letter => {
+        const isGuessed = guessedLetters.includes(letter)
+        const isCorrect = currentWord.includes(letter)
+        return (
+            <button
+                key={letter}
+                onClick={() => onLetterClick(letter)}
+                disabled={guessedLetters.includes(letter)}
+                className={clsx({
+                    correct: isGuessed && isCorrect,
+                    wrong: isGuessed && !isCorrect
+                })}
+            >
+                {letter.toUpperCase()}
+            </button>)
+
+    })
 
     return (
         <section className="keyboard">

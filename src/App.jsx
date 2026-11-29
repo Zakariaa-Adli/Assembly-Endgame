@@ -11,6 +11,7 @@ export default function App() {
     const [currentWord, setCurrentWord] = useState("react")
     const [guessedLetters, setGuessedLetters] = useState([])
 
+
     function addGuessedLetter(letter) {
         setGuessedLetters(prevLetters =>
             prevLetters.includes(letter)
@@ -38,6 +39,7 @@ export default function App() {
             <Keyboard
                 guessedLetters={guessedLetters}
                 onLetterClick={addGuessedLetter}
+                currentWord={currentWord}
             />
 
             <NewGameButton onNewGame={startNewGame} />

@@ -83,6 +83,18 @@ header p {
     cursor: not-allowed;
 }
 
+.keyboard button.correct {
+    background-color: #10A95B;
+    color: #1E1E1E;
+    opacity: 1;
+}
+
+.keyboard button.wrong {
+    background-color: #EC5D49;
+    color: #1E1E1E;
+    opacity: 1;
+}
+
 .new-game {
     padding: 10px 25px;
     border: none;
