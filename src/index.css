@@ -1,9 +1,7 @@
-/* Apply border-box sizing to all elements so padding/border are included in width/height. */
 * {
     box-sizing: border-box;
 }
 
-/* Base page styles: remove default margin, set font, dark background, white text. */
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -11,7 +9,6 @@ body {
     color: white;
 }
 
-/* Main container: center content, limit width, add spacing and text alignment. */
 main {
     max-width: 600px;
     margin: 40px auto;
@@ -19,12 +16,10 @@ main {
     text-align: center;
 }
 
-/* Header paragraph: slightly lighter color for description text. */
 header p {
     color: #d6d6d6;
 }
 
-/* Game status box: spacing, padding, background, and rounded corners. */
 .game-status {
     margin: 30px 0;
     padding: 15px;
@@ -32,7 +27,6 @@ header p {
     border-radius: 8px;
 }
 
-/* Language chips container: flex layout, wrap chips, center them, add gaps. */
 .language-chips {
     display: flex;
     flex-wrap: wrap;
@@ -41,14 +35,12 @@ header p {
     margin: 25px 0;
 }
 
-/* Individual language chip: padding, rounded corners, and small font size. */
 .chip {
     padding: 5px 8px;
     border-radius: 4px;
     font-size: 13px;
 }
 
-/* Word display container: center letter boxes with spacing. */
 .word {
     display: flex;
     justify-content: center;
@@ -56,7 +48,6 @@ header p {
     margin: 30px 0;
 }
 
-/* Individual letter box: fixed size, centered content, background, and bottom border. */
 .letter {
     width: 40px;
     height: 45px;
@@ -69,7 +60,6 @@ header p {
     font-weight: bold;
 }
 
-/* Keyboard container: flex wrap layout, centered buttons with gaps. */
 .keyboard {
     display: flex;
     flex-wrap: wrap;
@@ -78,7 +68,6 @@ header p {
     margin: 30px 0;
 }
 
-/* Keyboard buttons: fixed size, border, rounded corners, font styling, pointer cursor. */
 .keyboard button {
     width: 40px;
     height: 40px;
@@ -89,13 +78,11 @@ header p {
     cursor: pointer;
 }
 
-/* Disabled keyboard buttons: faded look and not-allowed cursor. */
 .keyboard button:disabled {
     opacity: 0.4;
     cursor: not-allowed;
 }
 
-/* New Game button: padding, no border, rounded corners, pointer, bold text. */
 .new-game {
     padding: 10px 25px;
     border: none;

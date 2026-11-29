@@ -1,10 +1,8 @@
-// This file holds the data for all programming languages used in the game.
-// Each object represents one "life" / language chip shown on screen.
 export const languages = [
     {
-        name: "HTML", // The language name displayed inside the chip
-        backgroundColor: "#E2680F", // Background color for the chip
-        color: "#F9F4DA", // Text color for the chip
+        name: "HTML",
+        backgroundColor: "#E2680F",
+        color: "#F9F4DA",
     },
     {
         name: "CSS",
