@@ -10,7 +10,10 @@ import NewGameButton from "./components/NewGameButton"
 export default function App() {
     const [currentWord, setCurrentWord] = useState("react")
     const [guessedLetters, setGuessedLetters] = useState([])
-
+    
+    const wrongGuessCount = guessedLetters
+      .filter(letter => !currentWord.includes(letter))
+      .length
 
     function addGuessedLetter(letter) {
         setGuessedLetters(prevLetters =>
@@ -28,8 +31,8 @@ export default function App() {
     return (
         <main>
             <Header />
-            <GameStatus />
-            <LanguageChips />
+            <GameStatus wrongGuessCount={wrongGuessCount} />
+            <LanguageChips wrongGuessCount={wrongGuessCount} />
 
             <WordDisplay
                 currentWord={currentWord}

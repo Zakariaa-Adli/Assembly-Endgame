@@ -1,7 +1,9 @@
 import { languages } from "../data/languages"
+import { clsx } from "clsx"
 
-export default function LanguageChips() {
-    const languageElements = languages.map(lang => {
+export default function LanguageChips({ wrongGuessCount }) {
+    const languageElements = languages.map((lang, index) => {
+        const isLost = index < wrongGuessCount
         const styles = {
             backgroundColor: lang.backgroundColor,
             color: lang.color,
@@ -9,7 +11,7 @@ export default function LanguageChips() {
 
         return (
             <span
-                className="chip"
+                className={clsx("chip", isLost && "lost")}
                 style={styles}
                 key={lang.name}
             >

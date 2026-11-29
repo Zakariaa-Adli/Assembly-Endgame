@@ -1,4 +1,4 @@
-export default function GameStatus() {
+export default function GameStatus({ wrongGuessCount }) {
     return (
         <section className="game-status">
             <h2>Keep going!</h2>
