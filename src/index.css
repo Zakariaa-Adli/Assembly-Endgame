@@ -27,6 +27,12 @@ header p {
     border-radius: 8px;
 }
 
+.game-status.won {
+    background: #10A95B;
+    color: #1E1E1E;
+}
+
+.game-status.lost,
 .game-status.game-over {
     background: #EC5D49;
     color: #1E1E1E;

@@ -1,14 +1,17 @@
+import { clsx } from "clsx"
+
 export default function GameStatus({
     currentWord,
-    guessedLetters,
     wrongGuessCount,
     isGameWon,
     isGameLost,
-    isGameOver,
 }) {
     if (isGameWon) {
         return (
-            <section className="game-status">
+            <section className={clsx("game-status", {
+                won: isGameWon,
+                lost: isGameLost,
+            })}>
                 <h2>You win!</h2>
                 <p>Well done! 🎉</p>
             </section>
@@ -17,7 +20,7 @@ export default function GameStatus({
 
     if (isGameLost) {
         return (
-            <section className="game-status game-over">
+            <section className="game-status lost">
                 <h2>Game over!</h2>
                 <p>
                     You lose! The word was{" "}
