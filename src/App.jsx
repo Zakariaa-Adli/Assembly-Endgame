@@ -9,6 +9,7 @@ import NewGameButton from "./components/NewGameButton"
 import { languages } from "./data/languages"
 import { getRandomWord } from "./data/words"
 
+
 const maxWrongGuesses = languages.length
 
 export default function App() {
@@ -66,7 +67,10 @@ export default function App() {
                 isGameOver={isGameOver}
             />
 
-            <LanguageChips wrongGuessCount={wrongGuessCount} />
+            <LanguageChips
+                wrongGuessCount={wrongGuessCount}
+                isGameOver={isGameOver}
+            />
 
             <WordDisplay
                 currentWord={currentWord}

@@ -68,6 +68,13 @@ header p {
     border-radius: 4px;
 }
 
+.farewell {
+    min-height: 24px;
+    margin: 0 0 10px;
+    color: #d6d6d6;
+    font-style: italic;
+}
+
 .word {
     display: flex;
     justify-content: center;
