@@ -8,10 +8,15 @@ export default function GameStatus({
 }) {
     if (isGameWon) {
         return (
-            <section className={clsx("game-status", {
-                won: isGameWon,
-                lost: isGameLost,
-            })}>
+            <section
+                className={clsx("game-status", {
+                    won: isGameWon,
+                    lost: isGameLost,
+                })}
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
                 <h2>You win!</h2>
                 <p>Well done! 🎉</p>
             </section>
@@ -20,7 +25,12 @@ export default function GameStatus({
 
     if (isGameLost) {
         return (
-            <section className="game-status lost">
+            <section
+                className="game-status lost"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
                 <h2>Game over!</h2>
                 <p>
                     You lose! The word was{" "}
@@ -31,7 +41,12 @@ export default function GameStatus({
     }
 
     return (
-        <section className="game-status">
+        <section
+            className="game-status"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+        >
             <h2>Keep going!</h2>
             <p>
                 Choose a letter to guess the word. Wrong guesses:{" "}

@@ -125,6 +125,11 @@ header p {
     cursor: not-allowed;
 }
 
+button:focus-visible {
+    outline: 3px solid #2ED3E9;
+    outline-offset: 2px;
+}
+
 .keyboard button.correct {
     background-color: #10A95B;
     color: #1E1E1E;

@@ -17,6 +17,8 @@ export default function LanguageChips({ wrongGuessCount, isGameOver }) {
                 className={clsx("chip", isLost && "lost")}
                 style={styles}
                 key={lang.name}
+                role="img"
+                aria-label={isLost ? `${lang.name}, eliminated` : lang.name}
             >
                 {lang.name}
             </span>
@@ -31,11 +33,14 @@ export default function LanguageChips({ wrongGuessCount, isGameOver }) {
 
     return (
         <>
-            <section className="language-chips">
+            <section
+                className="language-chips"
+                aria-label="Programming languages"
+            >
                 {languageElements}
             </section>
             {farewellText && (
-                <p className="farewell" aria-live="polite">
+                <p className="farewell" role="status" aria-live="polite">
                     {farewellText}
                 </p>
             )}
