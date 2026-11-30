@@ -1,17 +1,8 @@
-const words = [
-    "react",
-    "python",
-    "javascript",
-    "typescript",
-    "ruby",
-    "node",
-    "html",
-    "css",
-    "java",
-    "kotlin",
-    "swift",
-    "golang",
-]
+import { languages } from "./languages"
+
+const words = languages.map(lang =>
+    lang.name.toLowerCase().replace(".js", "")
+)
 
 export function getRandomWord() {
     return words[Math.floor(Math.random() * words.length)]
