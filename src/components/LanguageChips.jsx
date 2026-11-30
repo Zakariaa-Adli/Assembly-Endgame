@@ -1,5 +1,6 @@
-import { languages } from "../data/languages"
 import { clsx } from "clsx"
+
+import { languages } from "../data/languages"
 
 export default function LanguageChips({ wrongGuessCount }) {
     const languageElements = languages.map((lang, index) => {

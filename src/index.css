@@ -27,6 +27,11 @@ header p {
     border-radius: 8px;
 }
 
+.game-status.game-over {
+    background: #EC5D49;
+    color: #1E1E1E;
+}
+
 .language-chips {
     display: flex;
     flex-wrap: wrap;
@@ -76,6 +81,14 @@ header p {
     font-weight: bold;
 }
 
+.letter.correct {
+    color: #10A95B;
+}
+
+.letter.incorrect {
+    color: #EC5D49;
+}
+
 .keyboard {
     display: flex;
     flex-wrap: wrap;
@@ -113,8 +126,11 @@ header p {
 
 .new-game {
     padding: 10px 25px;
+    margin-top: 20px;
     border: none;
     border-radius: 6px;
     cursor: pointer;
     font-weight: bold;
+    background-color: #10A95B;
+    color: #1E1E1E;
 }

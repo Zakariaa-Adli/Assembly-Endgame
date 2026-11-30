@@ -1,10 +1,16 @@
-export default function WordDisplay({ currentWord, guessedLetters }) {
+import { clsx } from "clsx"
+
+export default function WordDisplay({ currentWord, guessedLetters, isGameLost }) {
     const letterElements = currentWord.split("").map((letter, index) => {
         const isGuessed = guessedLetters.includes(letter)
+        const showLetter = isGuessed || isGameLost
 
         return (
-            <span className="letter" key={index}>
-                {isGuessed ? letter.toUpperCase() : ""}
+            <span
+                className={clsx("letter", isGuessed && "correct", isGameLost && !isGuessed && "incorrect")}
+                key={index}
+            >
+                {showLetter ? letter.toUpperCase() : ""}
             </span>
         )
     })
