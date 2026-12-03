@@ -152,3 +152,35 @@ button:focus-visible {
     background-color: #10A95B;
     color: #1E1E1E;
 }
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #3a3a3a;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+    padding: 10px 14px;
+    background: #323232;
+    border-radius: 8px;
+}
+
+.stat-value {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #d6d6d6;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}

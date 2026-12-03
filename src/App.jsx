@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 import Header from "./components/Header"
 import GameStatus from "./components/GameStatus"
@@ -6,15 +6,36 @@ import LanguageChips from "./components/LanguageChips"
 import WordDisplay from "./components/WordDisplay"
 import Keyboard from "./components/Keyboard"
 import NewGameButton from "./components/NewGameButton"
+import Stats from "./components/Stats"
 import { languages } from "./data/languages"
 import { getRandomWord } from "./data/words"
 
-
 const maxWrongGuesses = languages.length
+const statsStorageKey = "assembly-endgame-stats"
+
+const initialStats = {
+    wins: 0,
+    losses: 0,
+    currentStreak: 0,
+    bestStreak: 0,
+}
+
+function loadStats() {
+    try {
+        const stored = localStorage.getItem(statsStorageKey)
+        if (!stored) return initialStats
+        return { ...initialStats, ...JSON.parse(stored) }
+    } catch {
+        return initialStats
+    }
+}
 
 export default function App() {
     const [currentWord, setCurrentWord] = useState(getRandomWord)
     const [guessedLetters, setGuessedLetters] = useState([])
+    const [stats, setStats] = useState(loadStats)
+
+    const hasRecordedResult = useRef(false)
 
     const wrongGuessCount = guessedLetters.filter(
         letter => !currentWord.includes(letter)
@@ -54,6 +75,38 @@ export default function App() {
         return () => window.removeEventListener("keydown", handleKeyDown)
     }, [isGameOver, currentWord])
 
+    useEffect(() => {
+        if (!isGameOver) {
+            hasRecordedResult.current = false
+            return
+        }
+
+        if (hasRecordedResult.current) return
+        hasRecordedResult.current = true
+
+        setStats(prevStats => {
+            if (isGameWon) {
+                const currentStreak = prevStats.currentStreak + 1
+                return {
+                    ...prevStats,
+                    wins: prevStats.wins + 1,
+                    currentStreak,
+                    bestStreak: Math.max(prevStats.bestStreak, currentStreak),
+                }
+            }
+
+            return {
+                ...prevStats,
+                losses: prevStats.losses + 1,
+                currentStreak: 0,
+            }
+        })
+    }, [isGameOver, isGameWon])
+
+    useEffect(() => {
+        localStorage.setItem(statsStorageKey, JSON.stringify(stats))
+    }, [stats])
+
     return (
         <main>
             <Header />
@@ -86,6 +139,13 @@ export default function App() {
             />
 
             {isGameOver && <NewGameButton onNewGame={startNewGame} />}
+
+            <Stats
+                wins={stats.wins}
+                losses={stats.losses}
+                currentStreak={stats.currentStreak}
+                bestStreak={stats.bestStreak}
+            />
         </main>
     )
 }
